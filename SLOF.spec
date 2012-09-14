@@ -2,8 +2,8 @@
 %global gittag qemu-slof-%{gittagdate}
 
 Name:           SLOF
-Version:        0
-Release:        0.1.git%{gittagdate}%{?dist}
+Version:        0.1.git%{gittagdate}
+Release:        1%{?dist}
 Summary:        Slimline Open Firmware
 
 License:        BSD
@@ -58,6 +58,9 @@ cp -a boot_rom.bin $RPM_BUILD_ROOT%{_datadir}/qemu/slof.bin
 
 
 %changelog
+* Tue Oct 16 2012 Paolo Bonzini <pbonzini@redhat.com> - 0.1.git20120731-1
+- Move date from release to version.
+
 * Fri Sep 14 2012 Paolo Bonzini <pbonzini@redhat.com> - 0-0.1.git20120731
 - SLOF packages is very out of date with respect to what qemu expects (bug #855246)
 - SLOF package builds wrong version of SLOF (bug #855236)
