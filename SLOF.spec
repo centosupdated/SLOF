@@ -1,4 +1,4 @@
-%global gittagdate 20120217
+%global gittagdate 20120731
 %global gittag qemu-slof-%{gittagdate}
 
 Name:           SLOF
@@ -41,7 +41,7 @@ separately.  It is a dependency of qemu-system-ppc64.
 
 %build
 export CROSS="powerpc64-linux-gnu-"
-make js2x %{?_smp_mflags}
+make qemu %{?_smp_mflags} V=2
 
 
 %install
@@ -58,5 +58,10 @@ cp -a boot_rom.bin $RPM_BUILD_ROOT%{_datadir}/qemu/slof.bin
 
 
 %changelog
+* Fri Sep 14 2012 Paolo Bonzini <pbonzini@redhat.com> - 0-0.1.git20120731
+- SLOF packages is very out of date with respect to what qemu expects (bug #855246)
+- SLOF package builds wrong version of SLOF (bug #855236)
+- build verbosely
+
 * Tue Jul 31 2012 Richard W.M. Jones <rjones@redhat.com> - 0-0.1.git20120217
 - Initial release in Fedora.
