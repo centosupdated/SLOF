@@ -1,4 +1,4 @@
-%global gittagdate 20140630
+%global gittagdate 20141202
 %global gittag qemu-slof-%{gittagdate}
 
 Name:           SLOF
@@ -58,6 +58,9 @@ cp -a boot_rom.bin $RPM_BUILD_ROOT%{_datadir}/qemu/slof.bin
 
 
 %changelog
+* Tue Dec 02 2014 Cole Robinson <crobinso@redhat.com> - 0.1.git20141202-1
+- Update to SLOF 20141202
+
 * Fri Jul 04 2014 Cole Robinson <crobinso@redhat.com> - 0.1.git20140630-1
 - Update to tag qemu-slof-20140630, queued for qemu 2.1
 
