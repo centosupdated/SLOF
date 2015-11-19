@@ -1,0 +1,57 @@
+From 28c211668d3d3831ec00f087bc0b7f2560bc65ce Mon Sep 17 00:00:00 2001
+From: David Gibson <dgibson@redhat.com>
+Date: Tue, 15 Sep 2015 02:22:43 +0200
+Subject: [PATCH 1/2] cas: Increase FDT buffer size to accomodate larger ibm,
+ cas node properties
+
+Message-id: <1442283763-6519-1-git-send-email-dgibson@redhat.com>
+Patchwork-id: 67759
+O-Subject: [RHEL7.2 SLOF PATCH] cas: Increase FDT buffer size to accomodate larger ibm, cas node properties
+Bugzilla: 1263039
+RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
+RH-Acked-by: Laurent Vivier <lvivier@redhat.com>
+RH-Acked-by: Thomas Huth <thuth@redhat.com>
+
+When QEMU starts with a higher value of maxmem, ibm,dynamic-memory
+property under ibm,client-architecture-support device tree node can
+consume a large FDT buffer space.
+
+Accommodate this by increasing the FDT buffer size passed from SLOF
+to QEMU to 128KB from the current 32KB.
+
+Tested with QEMU options:
+"-m 2G,slots=16,maxmem=1024G -smp 255 -cpu host,compat=power7"
+on a POWER8 host with /sys/devices/system/cpu/subcores_per_core=4
+
+Signed-off-by: Bharata B Rao <bharata@linux.vnet.ibm.com>
+Cc: Nikunj A Dadhania <nikunj@linux.vnet.ibm.com>
+Signed-off-by: Nikunj A Dadhania <nikunj@linux.vnet.ibm.com>
+Signed-off-by: Alexey Kardashevskiy <aik@ozlabs.ru>
+(cherry picked from commit f8e7ca8e061a84752ae7729d25f6cbc9c3a3f66b)
+
+Signed-off-by: David Gibson <dgibson@redhat.com>
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+---
+ slof/fs/archsupport.fs | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/slof/fs/archsupport.fs b/slof/fs/archsupport.fs
+index cc46687..f564ab4 100644
+--- a/slof/fs/archsupport.fs
++++ b/slof/fs/archsupport.fs
+@@ -10,9 +10,9 @@
+ \ *     IBM Corporation - initial implementation
+ \ ****************************************************************************/
+ 
+-\ Qemu supports max 256cpus, 32K will be able to accomodate the fdt changes if
+-\ needed.
+-8000 VALUE size
++\ 128KB FDT buffer size is enough to accommodate 255 CPU cores and 1TB of
++\ maxmem specification.
++20000 VALUE size
+ : ibm,client-architecture-support         ( vec -- err? )
+     \ Store require parameters in nvram
+     \ to come back to right boot device
+-- 
+1.8.3.1
+
