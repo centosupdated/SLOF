@@ -1,0 +1,49 @@
+From 7d3789d286718051775db7cc1785ca114cff243d Mon Sep 17 00:00:00 2001
+From: Thomas Huth <thuth@redhat.com>
+Date: Thu, 28 Apr 2016 10:23:57 +0200
+Subject: [PATCH 1/3] dev-null: The "read" function has to return 0 if nothing
+ has been read
+
+RH-Author: Thomas Huth <thuth@redhat.com>
+Message-id: <1461839037-8936-2-git-send-email-thuth@redhat.com>
+Patchwork-id: 70280
+O-Subject: [RHEL-7.3 SLOF PATCH 1/1] dev-null: The "read" function has to return 0 if nothing has been read
+Bugzilla: 1310737
+RH-Acked-by: Laurent Vivier <lvivier@redhat.com>
+RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
+RH-Acked-by: Andrew Jones <drjones@redhat.com>
+
+The "read" function of the dev-null device currently claims that
+the same amount of bytes has been read as input bytes have been
+requested. This causes grub to hang forever at the boot selection
+menu, since grub then thinks that there's a continuous stream of input
+data. If nothing has been read (which is always the case for the
+dev-null device), the "read" function should simply return 0 instead.
+Then grub also boots properly again after the typical short timeout.
+
+Reported-by: Laurent Vivier <lvivier@redhat.com>
+Signed-off-by: Thomas Huth <thuth@redhat.com>
+Tested-by: Laurent Vivier <lvivier@redhat.com>
+Signed-off-by: Alexey Kardashevskiy <aik@ozlabs.ru>
+(cherry picked from commit e56149ca790859e0fcf380589400427bf4e9a209)
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+---
+ board-qemu/slof/dev-null.fs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/board-qemu/slof/dev-null.fs b/board-qemu/slof/dev-null.fs
+index d0ffad6..9ac5169 100644
+--- a/board-qemu/slof/dev-null.fs
++++ b/board-qemu/slof/dev-null.fs
+@@ -12,7 +12,7 @@ new-device
+ ;
+ 
+ : read  ( adr len -- actual )
+-  nip
++    2drop 0
+ ;
+ 
+ : setup-alias
+-- 
+1.8.3.1
+

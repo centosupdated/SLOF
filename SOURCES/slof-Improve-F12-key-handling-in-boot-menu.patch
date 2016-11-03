@@ -1,0 +1,80 @@
+From 17d6153ea709fa74f466c84252d695d3f5488df9 Mon Sep 17 00:00:00 2001
+From: Thomas Huth <thuth@redhat.com>
+Date: Wed, 1 Jun 2016 10:44:40 +0200
+Subject: [PATCH 3/3] Improve F12 key handling in boot menu
+
+RH-Author: Thomas Huth <thuth@redhat.com>
+Message-id: <1464777880-9990-4-git-send-email-thuth@redhat.com>
+Patchwork-id: 70520
+O-Subject: [RHEL-7.3 SLOF PATCH 3/3] Improve F12 key handling in boot menu
+Bugzilla: 1339528
+RH-Acked-by: Miroslav Rezanina <mrezanin@redhat.com>
+RH-Acked-by: Laurent Vivier <lvivier@redhat.com>
+RH-Acked-by: David Gibson <dgibson@redhat.com>
+
+When hitting F12 during boot multiple times (to make sure that you get
+to the boot menu), it is sometimes impossible to select a menu entry
+from the boot list - you always get the output "Invalid choice!" and
+are dropped to the SLOF prompt.
+
+The "boot-start" function already has some code at the beginning to
+flush the keyboard input to get rid of multiple F12 keys. But if you
+accidentially press F12 again after that code has been executed,
+the code that checks the input for the selected boot menu entry
+can not handle it and gets confused.
+
+Fix this issue by flushing the keyboard input queue as late as possible
+(i.e. after printing the boot menu items, since that could also take
+a short while when the list is long and when using slow VGA text
+output), and by ignoring all key sequences that start with an ESC
+(like the F12 key ESC sequence) in the main keyboard input loop there.
+
+Signed-off-by: Thomas Huth <thuth@redhat.com>
+Signed-off-by: Alexey Kardashevskiy <aik@ozlabs.ru>
+(cherry picked from commit 705b46012bfb3d7615f5839916f3dbdc42b1b550)
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+---
+ slof/fs/start-up.fs | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
+
+diff --git a/slof/fs/start-up.fs b/slof/fs/start-up.fs
+index f1488fa..c15ec78 100644
+--- a/slof/fs/start-up.fs
++++ b/slof/fs/start-up.fs
+@@ -94,18 +94,27 @@ TRUE VALUE use-load-watchdog?
+ ;
+ 
+ : boot-start
+-   \ Remove multiple F12 key presses if any
+-   BEGIN key? WHILE
+-      key drop
+-   REPEAT
+-
+    decimal
+    BEGIN parse-word dup WHILE
+       my-boot-dev (u.) s" . " $cat type 2dup type ." : " de-alias type cr
+       my-boot-dev 1 + to my-boot-dev
+    REPEAT 2drop 0 0 load-list 2!
+ 
+-   cr BEGIN KEY dup emit
++   \ Clear pending keys (to remove multiple F12 key presses for example)
++   BEGIN key? WHILE
++      key drop
++   REPEAT
++
++   cr
++   BEGIN
++      KEY
++      dup 1b = IF         \ ESC sequence ... could be yet another F12 key press
++         BEGIN key? WHILE
++            key drop
++         REPEAT
++      ELSE
++         dup emit
++      THEN
+       dup isdigit IF
+          dup 30 - to digit-val
+          boot-dev-no a * digit-val + to boot-dev-no
+-- 
+1.8.3.1
+

@@ -1,0 +1,46 @@
+From 3f485c5e0437f4bf888a603b79a49a875345beed Mon Sep 17 00:00:00 2001
+From: Thomas Huth <thuth@redhat.com>
+Date: Mon, 9 May 2016 17:58:59 +0200
+Subject: [PATCH 7/8] ipv6: Fix NULL pointer dereference in ip6addr_add()
+
+RH-Author: Thomas Huth <thuth@redhat.com>
+Message-id: <1462816740-28115-8-git-send-email-thuth@redhat.com>
+Patchwork-id: 70372
+O-Subject: [RHEL-7.3 SLOF PATCH v2 7/8] ipv6: Fix NULL pointer dereference in ip6addr_add()
+Bugzilla: 1287716
+RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
+RH-Acked-by: Laurent Vivier <lvivier@redhat.com>
+RH-Acked-by: Andrew Jones <drjones@redhat.com>
+
+When ip6addr_add() is called for the first time, both the first_ip6
+and the last_ip6 pointer are not initialized yet, i.e. contain NULL.
+So writing to "last_ip6->next" is a bad idea here. Fix it so that
+this value is only written when the function is not called for the
+first time.
+
+Signed-off-by: Thomas Huth <thuth@redhat.com>
+Reviewed-by: Andrew Jones <drjones@redhat.com>
+Signed-off-by: Alexey Kardashevskiy <aik@ozlabs.ru>
+(cherry picked from commit 8870f4400f954ce9b9293eb30f27cecfa589cdba)
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+---
+ clients/net-snk/app/netlib/ipv6.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/clients/net-snk/app/netlib/ipv6.c b/clients/net-snk/app/netlib/ipv6.c
+index 220fd36..6aa1ea3 100644
+--- a/clients/net-snk/app/netlib/ipv6.c
++++ b/clients/net-snk/app/netlib/ipv6.c
+@@ -330,7 +330,8 @@ int8_t ip6addr_add(struct ip6addr_list_entry *new_address)
+ 
+ 	if (first_ip6 == NULL)
+ 		first_ip6 = new_address;
+-	last_ip6->next = new_address;
++	else
++		last_ip6->next = new_address;
+ 	last_ip6 = new_address;
+ 	last_ip6->next = NULL;
+ 
+-- 
+1.8.3.1
+

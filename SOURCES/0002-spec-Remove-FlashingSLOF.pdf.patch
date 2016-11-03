@@ -1,7 +1,7 @@
-From 25a3a556483f2907abb11765e850140e96ef9a51 Mon Sep 17 00:00:00 2001
+From 4f08d983df2ba8885e29ddf62ef20478e5536752 Mon Sep 17 00:00:00 2001
 From: Miroslav Rezanina <mrezanin@redhat.com>
 Date: Thu, 4 Jun 2015 10:49:32 +0200
-Subject: [PATCH 4/4] spec: Remove FlashingSLOF.pdf
+Subject: spec: Remove FlashingSLOF.pdf
 
 Message-id: <1433414972-28403-1-git-send-email-mrezanin@redhat.com>
 Patchwork-id: 65378
@@ -18,10 +18,9 @@ We use SLOF for running virtual guests only so we do not need this file.
 
 Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
 ---
- INSTALL                   | 58 -----------------------------------------------
- README                    |  2 +-
- redhat/SLOF.spec.template |  1 -
- 3 files changed, 1 insertion(+), 60 deletions(-)
+ INSTALL | 58 ----------------------------------------------------------
+ README  |  2 +-
+ 2 files changed, 1 insertion(+), 59 deletions(-)
 
 diff --git a/INSTALL b/INSTALL
 index 058da63..abf2703 100644
@@ -93,10 +92,10 @@ index 058da63..abf2703 100644
  ===============================================================================
  
 diff --git a/README b/README
-index 58e9294..dad2870 100644
+index 2944588..04786c8 100644
 --- a/README
 +++ b/README
-@@ -111,7 +111,7 @@ The SLOF source code is structured into the following directories:
+@@ -113,7 +113,7 @@ The SLOF source code is structured into the following directories:
              Currently, there are two clients:
              - net-snk : Used for network bootloading (a TFTP client)
              - takeover : A separate binary that can be used for bootstrapping

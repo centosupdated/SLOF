@@ -1,45 +1,59 @@
-%define GITDATE        20150313
-%define GITCOMMIT      c89b0df
+%define GITDATE        20160223
+%define GITCOMMIT      dbbfda4
 
 %global debug_package %{nil}
 
 Name:       SLOF
 Version:    %{GITDATE}
-Release:    5.git%{GITCOMMIT}%{?dist}
+Release:    6.git%{GITCOMMIT}%{?dist}
 Summary:    Slimline Open Firmware
 Group:      Applications/Emulators
 License:    BSD
 URL:        http://www.openfirmware.info/SLOF
 
-Source0: http://batcave.lab.eng.brq.redhat.com/www/SLOF-%{GITCOMMIT}.tar.bz2
+Source0: http://batcave.lab.eng.brq.redhat.com/www/SLOF-dbbfda4.tar.bz2
 
-Patch0002: 0002-Update-build-to-RHEL-7.2.patch
-# For bz#1212256 - [Power KVM] Grub interface of guest response slow
-Patch3: slof-fbuffer-simplify-address-computations-in-fb8-toggle-.patch
-# For bz#1212256 - [Power KVM] Grub interface of guest response slow
-Patch4: slof-fbuffer-introduce-the-invert-region-helper.patch
-# For bz#1212256 - [Power KVM] Grub interface of guest response slow
-Patch5: slof-fbuffer-introduce-the-invert-region-x-helper.patch
-# For bz#1226264 - Remove FlashingSLOF.pdf
-Patch6: slof-spec-Remove-FlashingSLOF.pdf.patch
-# For bz#1237052 - Curser movement issue - the curser would move right and left before get its position in grub interface of a qemu-kvm guest
-Patch7: slof-fbuffer-Improve-invert-region-helper.patch
-# For bz#1237052 - Curser movement issue - the curser would move right and left before get its position in grub interface of a qemu-kvm guest
-Patch8: slof-fbuffer-Use-a-smaller-cursor.patch
-# For bz#1237052 - Curser movement issue - the curser would move right and left before get its position in grub interface of a qemu-kvm guest
-Patch9: slof-terminal-Disable-the-terminal-write-trace-by-default.patch
-# For bz#1237052 - Curser movement issue - the curser would move right and left before get its position in grub interface of a qemu-kvm guest
-Patch10: slof-fbuffer-Precalculate-line-length-in-bytes.patch
-# For bz#1237052 - Curser movement issue - the curser would move right and left before get its position in grub interface of a qemu-kvm guest
-Patch11: slof-fbuffer-Implement-MRMOVE-as-an-accelerated-primitive.patch
-# For bz#1237052 - Curser movement issue - the curser would move right and left before get its position in grub interface of a qemu-kvm guest
-Patch12: slof-fbuffer-Implement-RFILL-as-an-accelerated-primitive.patch
-# For bz#1237052 - Curser movement issue - the curser would move right and left before get its position in grub interface of a qemu-kvm guest
-Patch13: slof-Add-missing-half-word-access-case-to-_FASTRMOVE-and-.patch
-# For bz#1263039 - SLOF doesn't allow enough room for CAS response with large maxmem
-Patch14: slof-cas-Increase-FDT-buffer-size-to-accomodate-larger-ib.patch
-# For bz#1250326 - vfio device can't be hot unplugged on powerpc guest
-Patch15: slof-pci-Use-QEMU-created-PCI-device-nodes.patch
+Patch0002: 0002-spec-Remove-FlashingSLOF.pdf.patch
+# For bz#1310737 - SLOF cannot boot without a console
+Patch3: slof-dev-null-The-read-function-has-to-return-0-if-nothin.patch
+# For bz#1301081 - IPv6 boot does not work in SLOF when TFTP server is behind a router
+Patch4: slof-ipv6-Add-support-for-sending-packets-through-a-route.patch
+# For bz#1331698 - Network booting in grub fails when using virtio-net and SLOF-20160223-0
+Patch5: slof-virtio-net-initialize-to-populate-mac-address.patch
+# For bz#1287716 - IPv6 boot support in SLOF
+Patch6: slof-ipv6-Do-not-use-unitialized-MAC-address-array.patch
+# For bz#1287716 - IPv6 boot support in SLOF
+Patch7: slof-ipv6-send_ipv6-has-to-return-after-doing-NDP.patch
+# For bz#1287716 - IPv6 boot support in SLOF
+Patch8: slof-ipv6-Fix-possible-NULL-pointer-dereference-in-send_i.patch
+# For bz#1287716 - IPv6 boot support in SLOF
+Patch9: slof-ipv6-Clear-memory-after-malloc-if-necessary.patch
+# For bz#1287716 - IPv6 boot support in SLOF
+Patch10: slof-ipv6-Fix-memory-leak-in-set_ipv6_address-ip6_create_.patch
+# For bz#1287716 - IPv6 boot support in SLOF
+Patch11: slof-ipv6-Indent-code-with-tabs-not-with-spaces.patch
+# For bz#1287716 - IPv6 boot support in SLOF
+Patch12: slof-ipv6-Fix-NULL-pointer-dereference-in-ip6addr_add.patch
+# For bz#1287716 - IPv6 boot support in SLOF
+Patch13: slof-ipv6-Replace-magic-number-1500-with-ETH_MTU_SIZE-i.e.patch
+# For bz#1339528 - SLOF boot menu gets delayed if press 'F12' key for multiple times
+Patch14: slof-xhci-add-memory-barrier-after-filling-the-trb.patch
+# For bz#1339528 - SLOF boot menu gets delayed if press 'F12' key for multiple times
+Patch15: slof-xhci-fix-missing-keys-from-keyboard.patch
+# For bz#1339528 - SLOF boot menu gets delayed if press 'F12' key for multiple times
+Patch16: slof-Improve-F12-key-handling-in-boot-menu.patch
+# For bz#1352821 - Key  "," can not be inputted during SLOF and yaboot stage
+Patch17: slof-usb-hid-Fix-non-working-comma-key.patch
+# For bz#1352765 - SLOF can not handle devices attached to an XHCI USB hub
+Patch18: slof-usb-Move-XHCI-port-state-arrays-from-header-to-.c-fi.patch
+# For bz#1352765 - SLOF can not handle devices attached to an XHCI USB hub
+Patch19: slof-usb-Increase-amount-of-maximum-slot-IDs-and-add-a-sa.patch
+# For bz#1352765 - SLOF can not handle devices attached to an XHCI USB hub
+Patch20: slof-usb-Initialize-USB3-devices-on-a-hub-and-keep-track-.patch
+# For bz#1352765 - SLOF can not handle devices attached to an XHCI USB hub
+Patch21: slof-usb-Build-correct-route-string-for-USB3-devices-behi.patch
+# For bz#1352765 - SLOF can not handle devices attached to an XHCI USB hub
+Patch22: slof-usb-Set-XHCI-slot-speed-according-to-port-status.patch
 
 BuildArch: noarch
 
@@ -75,6 +89,13 @@ separately.  It is a dependency of qemu-system-ppc64.
 %patch13 -p1
 %patch14 -p1
 %patch15 -p1
+%patch16 -p1
+%patch17 -p1
+%patch18 -p1
+%patch19 -p1
+%patch20 -p1
+%patch21 -p1
+%patch22 -p1
 
 %build
 export CROSS=""
@@ -97,6 +118,55 @@ install -c -m 0644 boot_rom.bin $RPM_BUILD_ROOT%{_datadir}/qemu-kvm/slof.bin
 %{_datadir}/qemu-kvm/slof.bin
 
 %changelog
+* Fri Aug 05 2016 Miroslav Rezanina <mrezanin@redhat.com> - 20160223-6.gitdbbfda4.el7
+- slof-usb-Move-XHCI-port-state-arrays-from-header-to-.c-fi.patch [bz#1352765]
+- slof-usb-Increase-amount-of-maximum-slot-IDs-and-add-a-sa.patch [bz#1352765]
+- slof-usb-Initialize-USB3-devices-on-a-hub-and-keep-track-.patch [bz#1352765]
+- slof-usb-Build-correct-route-string-for-USB3-devices-behi.patch [bz#1352765]
+- slof-usb-Set-XHCI-slot-speed-according-to-port-status.patch [bz#1352765]
+- Resolves: bz#1352765
+  (SLOF can not handle devices attached to an XHCI USB hub)
+
+* Tue Jul 26 2016 Miroslav Rezanina <mrezanin@redhat.com> - 20160223-5.gitdbbfda4.el7
+- slof-usb-hid-Fix-non-working-comma-key.patch [bz#1352821]
+- Resolves: bz#1352821
+  (Key  "," can not be inputted during SLOF and yaboot stage)
+
+* Tue Jun 07 2016 Miroslav Rezanina <mrezanin@redhat.com> - 20160223-4.gitdbbfda4.el7
+- slof-xhci-add-memory-barrier-after-filling-the-trb.patch [bz#1339528]
+- slof-xhci-fix-missing-keys-from-keyboard.patch [bz#1339528]
+- slof-Improve-F12-key-handling-in-boot-menu.patch [bz#1339528]
+- Resolves: bz#1339528
+  (SLOF boot menu gets delayed if press 'F12' key for multiple times)
+
+* Wed May 11 2016 Miroslav Rezanina <mrezanin@redhat.com> - 20160223-3.gitdbbfda4.el7
+- slof-ipv6-Do-not-use-unitialized-MAC-address-array.patch [bz#1287716]
+- slof-ipv6-send_ipv6-has-to-return-after-doing-NDP.patch [bz#1287716]
+- slof-ipv6-Fix-possible-NULL-pointer-dereference-in-send_i.patch [bz#1287716]
+- slof-ipv6-Clear-memory-after-malloc-if-necessary.patch [bz#1287716]
+- slof-ipv6-Fix-memory-leak-in-set_ipv6_address-ip6_create_.patch [bz#1287716]
+- slof-ipv6-Indent-code-with-tabs-not-with-spaces.patch [bz#1287716]
+- slof-ipv6-Fix-NULL-pointer-dereference-in-ip6addr_add.patch [bz#1287716]
+- slof-ipv6-Replace-magic-number-1500-with-ETH_MTU_SIZE-i.e.patch [bz#1287716]
+- Resolves: bz#1287716
+  (IPv6 boot support in SLOF)
+
+* Fri May 06 2016 Miroslav Rezanina <mrezanin@redhat.com> - 20160223-2.gitdbbfda4.el7
+- slof-dev-null-The-read-function-has-to-return-0-if-nothin.patch [bz#1310737]
+- slof-ipv6-Add-support-for-sending-packets-through-a-route.patch [bz#1301081]
+- slof-virtio-net-initialize-to-populate-mac-address.patch [bz#1331698]
+- Resolves: bz#1301081
+  (IPv6 boot does not work in SLOF when TFTP server is behind a router)
+- Resolves: bz#1310737
+  (SLOF cannot boot without a console)
+- Resolves: bz#1331698
+  (Network booting in grub fails when using virtio-net and SLOF-20160223-0)
+
+* Thu Apr 28 2016 Miroslav Rezanina <mrezanin@redhat.com> - 20160223-1.gitdbbfda4.el7
+- Rebase to 20160223 version
+- Resolves: bz#1279954
+  (Rebase SLOF to the version that matches qemu-kvm-rhev in RHEL 7.3)
+
 * Fri Sep 18 2015 Miroslav Rezanina <mrezanin@redhat.com> - 20150313-5.gitc89b0df.el7
 - slof-pci-Use-QEMU-created-PCI-device-nodes.patch [bz#1250326]
 - Resolves: bz#1250326
