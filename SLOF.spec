@@ -1,4 +1,4 @@
-%global gittagdate 20160223
+%global gittagdate 20161019
 %global gittag qemu-slof-%{gittagdate}
 
 Name:           SLOF
@@ -58,6 +58,9 @@ cp -a boot_rom.bin $RPM_BUILD_ROOT%{_datadir}/qemu/slof.bin
 
 
 %changelog
+* Sun Dec 04 2016 Cole Robinson <crobinso@redhat.com> 0.1.git20161019-1
+- Update to SLOF 20161019 for qemu 2.8
+
 * Thu Apr 07 2016 Cole Robinson <crobinso@redhat.com> 0.1.git20160223-1
 - Update to SLOF 20160223 for qemu 2.6
 
