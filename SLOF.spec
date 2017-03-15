@@ -1,9 +1,9 @@
-%global gittagdate 20161019
+%global gittagdate 20170303
 %global gittag qemu-slof-%{gittagdate}
 
 Name:           SLOF
 Version:        0.1.git%{gittagdate}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Slimline Open Firmware
 
 License:        BSD
@@ -58,6 +58,9 @@ cp -a boot_rom.bin $RPM_BUILD_ROOT%{_datadir}/qemu/slof.bin
 
 
 %changelog
+* Wed Mar 15 2017 Cole Robinson <crobinso@redhat.com> - 0.1.git20170303-1
+- Update to SLOF 20170303 for qemu 2.9
+
 * Fri Feb 10 2017 Fedora Release Engineering <releng@fedoraproject.org> - 0.1.git20161019-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_26_Mass_Rebuild
 
