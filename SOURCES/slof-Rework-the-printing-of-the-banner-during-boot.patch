@@ -1,0 +1,81 @@
+From 484f187679645a25de75e2807397eb275e758b85 Mon Sep 17 00:00:00 2001
+From: Thomas Huth <thuth@redhat.com>
+Date: Wed, 26 Apr 2017 09:41:55 +0200
+Subject: [PATCH 2/2] Rework the printing of the banner during boot
+
+RH-Author: Thomas Huth <thuth@redhat.com>
+Message-id: <1493199715-2115-3-git-send-email-thuth@redhat.com>
+Patchwork-id: 74880
+O-Subject: [RHEL-7.4 SLOF PATCH 2/2] Rework the printing of the banner during boot
+Bugzilla: 1443904
+RH-Acked-by: Andrew Jones <drjones@redhat.com>
+RH-Acked-by: Laurent Vivier <lvivier@redhat.com>
+RH-Acked-by: David Gibson <dgibson@redhat.com>
+
+If the initial boot attempt fails, for example because the file that we
+downloaded via TFTP is not executable, or because the user exited grub
+instead of booting a kernel, SLOF prints out the banner text twice.
+This is quite ugly. Fix it by avoiding to print the banner during the
+first boot attempt, i.e. by adding the ".banner" command to the "boot"
+command only after we've done the first attempt via "start-it".
+
+Buglink: https://bugzilla.redhat.com/show_bug.cgi?id=1443904
+Signed-off-by: Thomas Huth <thuth@redhat.com>
+Signed-off-by: Alexey Kardashevskiy <aik@ozlabs.ru>
+(cherry picked from commit 06e1e07e5f329dcb2441bc778e13af7825603c62)
+Signed-off-by: Miroslav Rezanina <mrezanin@redhat.com>
+---
+ board-js2x/slof/OF.fs | 6 ++++++
+ board-qemu/slof/OF.fs | 6 ++++++
+ slof/fs/boot.fs       | 3 ---
+ 3 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/board-js2x/slof/OF.fs b/board-js2x/slof/OF.fs
+index f342d2f..f8cde85 100644
+--- a/board-js2x/slof/OF.fs
++++ b/board-js2x/slof/OF.fs
+@@ -541,6 +541,12 @@ cr
+ \ this CATCH is to ensure the code bellow always executes:  boot may ABORT!
+ ' start-it CATCH drop
+ 
++: boot
++    boot
++    \ When we return from boot print the banner again.
++    .banner
++;
++
+ #include <history.fs>
+ nvram-history? [IF]
+ ." loading shell history .. "
+diff --git a/board-qemu/slof/OF.fs b/board-qemu/slof/OF.fs
+index 5be56ed..458c9d6 100644
+--- a/board-qemu/slof/OF.fs
++++ b/board-qemu/slof/OF.fs
+@@ -312,4 +312,10 @@ cr cr
+ \ this CATCH is to ensure the code bellow always executes:  boot may ABORT!
+ ' start-it CATCH drop
+ 
++: boot
++    boot
++    \ When we return from boot print the banner again.
++    .banner
++;
++
+ cr ." Ready!"
+diff --git a/slof/fs/boot.fs b/slof/fs/boot.fs
+index e99a164..1fd7439 100644
+--- a/slof/fs/boot.fs
++++ b/slof/fs/boot.fs
+@@ -268,9 +268,6 @@ read-bootlist
+    BEGIN load-next WHILE
+       disable-watchdog (go-and-catch)
+    REPEAT
+-
+-   \ When we return from boot print the banner again.
+-   .banner
+ ;
+ 
+ : load load 0= IF -65 boot-exception-handler THEN ;
+-- 
+1.8.3.1
+
