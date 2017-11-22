@@ -10,7 +10,7 @@
 
 Name:           SLOF
 Version:        0.1.git%{gittagdate}
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Slimline Open Firmware
 
 License:        BSD
@@ -24,6 +24,8 @@ URL:            http://www.openfirmware.info/SLOF
 # git archive -o ../SLOF-%{gittagdate}.tar.gz \
 #     --prefix=SLOF-%{gittagdate}/ %{gittag}
 Source0:        SLOF-%{gittagdate}.tar.gz
+Patch0001:      0001-spec-Remove-FlashingSLOF.pdf.patch
+Patch0002:      0002-virtio-net-rework-the-driver-to-support-multiple-ope.patch
 
 %if 0%{?cross:1}
 BuildArch:      noarch
@@ -50,7 +52,7 @@ separately.  It is a dependency of qemu-system-ppc64.
 
 %prep
 %setup -q -n SLOF-%{gittagdate}
-
+%autopatch -p1
 
 %build
 %if 0%{?cross:1}
@@ -73,6 +75,9 @@ cp -a boot_rom.bin $RPM_BUILD_ROOT%{_datadir}/qemu/slof.bin
 
 
 %changelog
+* Wed Nov 22 2017 Paolo Bonzini <pbonzini@redhat.com> - 0.1.git120170724-3
+- Add two patches from RHEL
+
 * Fri Nov 17 2017 Paolo Bonzini <pbonzini@redhat.com> - 0.1.git120170724-2
 - Disable cross compilation for RHEL
 
