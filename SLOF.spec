@@ -1,4 +1,4 @@
-%global gittagdate 20170724
+%global gittagdate 20171214
 %global gittag qemu-slof-%{gittagdate}
 
 # Disable debuginfo because it is of no use to us.
@@ -10,7 +10,7 @@
 
 Name:           SLOF
 Version:        0.1.git%{gittagdate}
-Release:        4%{?dist}
+Release:        1%{?dist}
 Summary:        Slimline Open Firmware
 
 License:        BSD
@@ -21,11 +21,10 @@ URL:            http://www.openfirmware.info/SLOF
 #
 # git clone git://github.com/aik/SLOF.git
 # cd SLOF
-# git archive -o ../SLOF-%{gittagdate}.tar.gz \
-#     --prefix=SLOF-%{gittagdate}/ %{gittag}
+# git archive -o ../SLOF-{gittagdate}.tar.gz \
+#     --prefix=SLOF-{gittagdate}/ {gittag}
 Source0:        SLOF-%{gittagdate}.tar.gz
 Patch0001:      0001-spec-Remove-FlashingSLOF.pdf.patch
-Patch0002:      0002-virtio-net-rework-the-driver-to-support-multiple-ope.patch
 
 %if 0%{?cross:1}
 BuildArch:      noarch
@@ -62,12 +61,11 @@ make qemu %{?_smp_mflags} V=2
 
 
 %install
-mkdir -p $RPM_BUILD_ROOT%{_datadir}/qemu
-cp -a boot_rom.bin $RPM_BUILD_ROOT%{_datadir}/qemu/slof.bin
+mkdir -p %{buildroot}%{_datadir}/qemu
+cp -a boot_rom.bin %{buildroot}%{_datadir}/qemu/slof.bin
 
 
 %files
-%doc FlashingSLOF.pdf
 %doc LICENSE
 %doc README
 %dir %{_datadir}/qemu
@@ -75,6 +73,9 @@ cp -a boot_rom.bin $RPM_BUILD_ROOT%{_datadir}/qemu/slof.bin
 
 
 %changelog
+* Thu Mar 22 2018 Cole Robinson <crobinso@redhat.com> - 0.1.git20171214-1
+- Update to SLOF 20171214 for qemu-2.12
+
 * Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 0.1.git20170724-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
