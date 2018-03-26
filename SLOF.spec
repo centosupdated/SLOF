@@ -10,7 +10,7 @@
 
 Name:           SLOF
 Version:        0.1.git%{gittagdate}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Slimline Open Firmware
 
 License:        BSD
@@ -73,6 +73,9 @@ cp -a boot_rom.bin %{buildroot}%{_datadir}/qemu/slof.bin
 
 
 %changelog
+* Mon Mar 26 2018 Cole Robinson <crobinso@redhat.com> - 0.1.git20171214-2
+- Drop documentation patch
+
 * Thu Mar 22 2018 Cole Robinson <crobinso@redhat.com> - 0.1.git20171214-1
 - Update to SLOF 20171214 for qemu-2.12
 
