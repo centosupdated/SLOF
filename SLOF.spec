@@ -24,7 +24,7 @@ URL:            http://www.openfirmware.info/SLOF
 # git archive -o ../SLOF-{gittagdate}.tar.gz \
 #     --prefix=SLOF-{gittagdate}/ {gittag}
 Source0:        SLOF-%{gittagdate}.tar.gz
-Patch0001:      0001-spec-Remove-FlashingSLOF.pdf.patch
+
 
 %if 0%{?cross:1}
 BuildArch:      noarch
