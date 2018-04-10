@@ -1,33 +1,21 @@
-%define GITDATE        20170303
-%define GITCOMMIT      66d250e
+%define GITDATE        20170724
+%define GITCOMMIT      89f519f
 
 %global debug_package %{nil}
 
 Name:       SLOF
 Version:    %{GITDATE}
-Release:    4.git%{GITCOMMIT}%{?dist}
+Release:    2.git%{GITCOMMIT}%{?dist}
 Summary:    Slimline Open Firmware
 Group:      Applications/Emulators
 License:    BSD
 URL:        http://www.openfirmware.info/SLOF
 
-Source0: https://github.com/aik/SLOF/archive/qemu-slof-20170303.tar.gz
+Source0: https://github.com/aik/SLOF/archive/qemu-slof-20170724.tar.gz
 
 Patch0002: 0002-spec-Remove-FlashingSLOF.pdf.patch
-# For bz#1443904 - SLOF user interface display bootable device and "SLOF" words duplicate
-Patch3: slof-logo-Update-the-logo.patch
-# For bz#1443904 - SLOF user interface display bootable device and "SLOF" words duplicate
-Patch4: slof-Rework-the-printing-of-the-banner-during-boot.patch
-# For bz#1442930 - [ppc64le] BARs are incorrectly assigned for some devices under P2P bridges
-Patch5: slof-pci-Put-non-prefetchable-64bit-BARs-into-32bit-MMIO-.patch
-# For bz#1442930 - [ppc64le] BARs are incorrectly assigned for some devices under P2P bridges
-Patch6: slof-pci-Fix-assigned-addresses-for-64bit-nonprefetchable.patch
-# For bz#1442930 - [ppc64le] BARs are incorrectly assigned for some devices under P2P bridges
-Patch7: slof-pci-phb-Set-pci-max-mem64-to-the-correct-value.patch
-# For bz#1442930 - [ppc64le] BARs are incorrectly assigned for some devices under P2P bridges
-Patch8: slof-pci-Generate-a-64-bit-range-property-if-necessary.patch
-# For bz#1443433 - [ppc64le] Guest failed to boot up with 8 nested pci-bridge
-Patch9: slof-pci-Reserve-free-space-at-the-end-of-bridge-windows-.patch
+# For bz#1477937 - VM fails to boot at SLOF prompt with "Out of internal memory." with lots of virtio-net-pci devices
+Patch3: slof-virtio-net-rework-the-driver-to-support-multiple-ope.patch
 
 BuildArch: noarch
 
@@ -51,12 +39,6 @@ separately.  It is a dependency of qemu-system-ppc64.
 
 %patch0002 -p1
 %patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
-%patch8 -p1
-%patch9 -p1
 
 %build
 export CROSS=""
@@ -79,6 +61,16 @@ install -c -m 0644 boot_rom.bin $RPM_BUILD_ROOT%{_datadir}/qemu-kvm/slof.bin
 %{_datadir}/qemu-kvm/slof.bin
 
 %changelog
+* Mon Oct 09 2017 Miroslav Rezanina <mrezanin@redhat.com> - 20170724-2.git89f519f.el7
+- slof-virtio-net-rework-the-driver-to-support-multiple-ope.patch [bz#1477937]
+- Resolves: bz#1477937
+  (VM fails to boot at SLOF prompt with "Out of internal memory." with lots of virtio-net-pci devices)
+
+* Mon Oct 02 2017 Miroslav Rezanina <mrezanin@redhat.com> - 20170724-1.git89f519f.el7
+- Rebase to qemu-slof-20170724 [bz#1471284]
+- Resolves: bz#1471284
+  (Rebase SLOF for RHEL-7.5)
+
 * Fri May 19 2017 Miroslav Rezanina <mrezanin@redhat.com> - 20170303-4.git66d250e.el7
 - slof-pci-Reserve-free-space-at-the-end-of-bridge-windows-.patch [bz#1443433]
 - Resolves: bz#1443433
