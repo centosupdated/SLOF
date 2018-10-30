@@ -1,5 +1,5 @@
-%define GITDATE        20170724
-%define GITCOMMIT      89f519f
+%define GITDATE        20171214
+%define GITCOMMIT      fa98132
 
 %global debug_package %{nil}
 
@@ -11,11 +11,10 @@ Group:      Applications/Emulators
 License:    BSD
 URL:        http://www.openfirmware.info/SLOF
 
-Source0: https://github.com/aik/SLOF/archive/qemu-slof-20170724.tar.gz
+Source0: https://github.com/aik/SLOF/archive/qemu-slof-20171214.tar.gz
 
-Patch0002: 0002-spec-Remove-FlashingSLOF.pdf.patch
-# For bz#1477937 - VM fails to boot at SLOF prompt with "Out of internal memory." with lots of virtio-net-pci devices
-Patch3: slof-virtio-net-rework-the-driver-to-support-multiple-ope.patch
+Patch1: slof-Fix-output-word.patch
+Patch2: slof-resolve-ihandle-and-xt-handle-in-the-input-command-l.patch
 
 BuildArch: noarch
 
@@ -36,9 +35,8 @@ separately.  It is a dependency of qemu-system-ppc64.
 
 %prep
 %setup -q -n SLOF-qemu-slof-%{GITDATE}
-
-%patch0002 -p1
-%patch3 -p1
+%patch1 -p1
+%patch2 -p1
 
 %build
 export CROSS=""
@@ -61,6 +59,17 @@ install -c -m 0644 boot_rom.bin $RPM_BUILD_ROOT%{_datadir}/qemu-kvm/slof.bin
 %{_datadir}/qemu-kvm/slof.bin
 
 %changelog
+* Fri Jun 01 2018 Miroslav Rezanina <mrezanin@redhat.com> - 20171214-2.gitfa98132.el7
+- slof-Fix-output-word.patch [bz#1495467]
+- slof-resolve-ihandle-and-xt-handle-in-the-input-command-l.patch [bz#1495467]
+- Resolves: bz#1495467
+  (SLOF does not honour output-path environment variable)
+
+* Wed Apr 18 2018 Miroslav Rezanina <mrezanin@redhat.com> - 20171214-1.gitfa98132.el7
+- Rebase to qemu-slof-20171214 [bz#1562106]
+- Resolves: bz#1562106
+  (Rebase SLOF for RHEL-7.6)
+
 * Mon Oct 09 2017 Miroslav Rezanina <mrezanin@redhat.com> - 20170724-2.git89f519f.el7
 - slof-virtio-net-rework-the-driver-to-support-multiple-ope.patch [bz#1477937]
 - Resolves: bz#1477937
