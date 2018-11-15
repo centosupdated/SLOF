@@ -1,4 +1,4 @@
-%global gittagdate 20180621
+%global gittagdate 20180702
 %global gittag qemu-slof-%{gittagdate}
 
 
@@ -75,6 +75,9 @@ cp -a boot_rom.bin %{buildroot}%{_datadir}/qemu/slof.bin
 
 
 %changelog
+* Thu Nov 15 2018 Cole Robinson <crobinso@redhat.com> - 0.1.git20180702-1
+- Update to SLOF 20180702 for qemu-3.1
+
 * Tue Jul 31 2018 Cole Robinson <crobinso@redhat.com> - 0.1.git20180621-1
 - Update to SLOF 20180621 for qemu-3.0
 
