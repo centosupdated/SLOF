@@ -11,7 +11,7 @@
 
 Name:           SLOF
 Version:        0.1.git%{gittagdate}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Slimline Open Firmware
 
 License:        BSD
@@ -25,6 +25,12 @@ URL:            http://www.openfirmware.info/SLOF
 # git archive -o ../SLOF-{gittagdate}.tar.gz \
 #     --prefix=SLOF-{gittagdate}/ {gittag}
 Source0:        SLOF-%{gittagdate}.tar.gz
+
+# Fix gcc 8.1 build compat (bz #1653655)
+Patch0001: 0001-make.rules-Compile-SLOF-with-fno-asynchronous-unwind.patch
+Patch0002: 0002-romfs-tools-Remove-superfluous-union-around-the-rom-.patch
+Patch0003: 0003-romfs-tools-Silence-GCC-8.1-compiler-warning-with-FL.patch
+Patch0004: 0004-romfs-tools-Silence-more-compiler-warnings-with-GCC-.patch
 
 
 %if 0%{?cross:1}
@@ -75,6 +81,9 @@ cp -a boot_rom.bin %{buildroot}%{_datadir}/qemu/slof.bin
 
 
 %changelog
+* Wed Dec 12 2018 Cole Robinson <crobinso@redhat.com> - 0.1.git20180702-2
+- Fix gcc 8.1 build compat (bz #1653655)
+
 * Thu Nov 15 2018 Cole Robinson <crobinso@redhat.com> - 0.1.git20180702-1
 - Update to SLOF 20180702 for qemu-3.1
 
