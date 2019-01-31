@@ -11,7 +11,7 @@
 
 Name:           SLOF
 Version:        0.1.git%{gittagdate}
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Slimline Open Firmware
 
 License:        BSD
@@ -81,6 +81,9 @@ cp -a boot_rom.bin %{buildroot}%{_datadir}/qemu/slof.bin
 
 
 %changelog
+* Thu Jan 31 2019 Fedora Release Engineering <releng@fedoraproject.org> - 0.1.git20180702-3
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
+
 * Wed Dec 12 2018 Cole Robinson <crobinso@redhat.com> - 0.1.git20180702-2
 - Fix gcc 8.1 build compat (bz #1653655)
 
