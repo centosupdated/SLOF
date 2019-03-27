@@ -1,6 +1,5 @@
-%global gittagdate 20180702
+%global gittagdate 20190114
 %global gittag qemu-slof-%{gittagdate}
-
 
 # Disable debuginfo because it is of no use to us.
 %global debug_package %{nil}
@@ -11,7 +10,7 @@
 
 Name:           SLOF
 Version:        0.1.git%{gittagdate}
-Release:        3%{?dist}
+Release:        1%{?dist}
 Summary:        Slimline Open Firmware
 
 License:        BSD
@@ -25,12 +24,6 @@ URL:            http://www.openfirmware.info/SLOF
 # git archive -o ../SLOF-{gittagdate}.tar.gz \
 #     --prefix=SLOF-{gittagdate}/ {gittag}
 Source0:        SLOF-%{gittagdate}.tar.gz
-
-# Fix gcc 8.1 build compat (bz #1653655)
-Patch0001: 0001-make.rules-Compile-SLOF-with-fno-asynchronous-unwind.patch
-Patch0002: 0002-romfs-tools-Remove-superfluous-union-around-the-rom-.patch
-Patch0003: 0003-romfs-tools-Silence-GCC-8.1-compiler-warning-with-FL.patch
-Patch0004: 0004-romfs-tools-Silence-more-compiler-warnings-with-GCC-.patch
 
 
 %if 0%{?cross:1}
@@ -81,6 +74,9 @@ cp -a boot_rom.bin %{buildroot}%{_datadir}/qemu/slof.bin
 
 
 %changelog
+* Wed Mar 27 2019 Cole Robinson <aintdiscole@gmail.com> - 0.1.git20190114-1
+- Update to SLOF 20190114 for qemu-4.0
+
 * Thu Jan 31 2019 Fedora Release Engineering <releng@fedoraproject.org> - 0.1.git20180702-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
 
