@@ -1,0 +1,49 @@
+From a32ea0519c017dec93014e16ef3063728f6491b5 Mon Sep 17 00:00:00 2001
+From: Laurent Vivier <lvivier@redhat.com>
+Date: Wed, 8 Aug 2018 15:10:57 +0100
+Subject: [PATCH 1/6] libelf: Add REL32 to the list of ignored relocations
+
+RH-Author: Laurent Vivier <lvivier@redhat.com>
+Message-id: <20180808151102.11232-2-lvivier@redhat.com>
+Patchwork-id: 81679
+O-Subject: [RHEL-8.0 SLOF PATCH 1/6] libelf: Add REL32 to the list of ignored relocations
+Bugzilla: 1613619
+RH-Acked-by: Thomas Huth <thuth@redhat.com>
+RH-Acked-by: Laszlo Ersek <lersek@redhat.com>
+RH-Acked-by: David Gibson <dgibson@redhat.com>
+
+From: Thomas Huth <thuth@redhat.com>
+
+When compiling SLOF with GCC 8.1, I currently get a lot of these errors:
+
+ERROR: Unhandled relocation (A) type 26
+
+Type 26 is the "relative 32-bit" relocation. We can simply ignore it
+(like the other relative relocations - REL14, REL24 and REL64) to
+shut up these error messages.
+
+Signed-off-by: Thomas Huth <thuth@redhat.com>
+Reviewed-by: Laurent Vivier <lvivier@redhat.com>
+Signed-off-by: Alexey Kardashevskiy <aik@ozlabs.ru>
+(cherry picked from commit 031cb1b921694f0c8676e0b478a3dccbae9d1639)
+Signed-off-by: Laurent Vivier <lvivier@redhat.com>
+Signed-off-by: Danilo C. L. de Paula <ddepaula@redhat.com>
+---
+ lib/libelf/elf64.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/lib/libelf/elf64.c b/lib/libelf/elf64.c
+index 37e9c10..775cdee 100644
+--- a/lib/libelf/elf64.c
++++ b/lib/libelf/elf64.c
+@@ -362,6 +362,7 @@ elf_apply_rela64(void *file_addr, signed long offset, struct rela *relaentry,
+ 	 case R_PPC64_TOC16_DS: 	/* (S + A - .TOC) >> 2 */
+ 	 case R_PPC64_REL14:
+ 	 case R_PPC64_REL24:		/* (S + A - P) >> 2 */
++	 case R_PPC64_REL32:		/* S + A - P */
+ 	 case R_PPC64_REL64:		/* S + A - P */
+ 	 case R_PPC64_GOT16_DS:
+ 	 case R_PPC64_GOT16_LO_DS:
+-- 
+1.8.3.1
+
