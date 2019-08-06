@@ -5,7 +5,7 @@
 
 Name:       SLOF
 Version:    %{GITDATE}
-Release:    2.git%{GITCOMMIT}%{?dist}
+Release:    3.git%{GITCOMMIT}%{?dist}
 Summary:    Slimline Open Firmware
 Group:      Applications/Emulators
 License:    BSD
@@ -15,6 +15,12 @@ Source0: https://github.com/aik/SLOF/archive/qemu-slof-20171214.tar.gz
 
 Patch1: slof-Fix-output-word.patch
 Patch2: slof-resolve-ihandle-and-xt-handle-in-the-input-command-l.patch
+# For bz#1661201 - [USB]  guest failed to boot from emulated usb-storage
+Patch3: slof-usb-storage-Invert-the-logic-of-the-IF-statements.patch
+# For bz#1661201 - [USB]  guest failed to boot from emulated usb-storage
+Patch4: slof-usb-storage-Implement-block-write-support.patch
+# For bz#1661202 - Failed to boot the guest from cdrom drive
+Patch5: slof-board-qemu-slof-vio-vscsi-Scan-up-to-64-SCSI-IDs.patch
 
 BuildArch: noarch
 
@@ -37,6 +43,9 @@ separately.  It is a dependency of qemu-system-ppc64.
 %setup -q -n SLOF-qemu-slof-%{GITDATE}
 %patch1 -p1
 %patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
 
 %build
 export CROSS=""
@@ -59,6 +68,15 @@ install -c -m 0644 boot_rom.bin $RPM_BUILD_ROOT%{_datadir}/qemu-kvm/slof.bin
 %{_datadir}/qemu-kvm/slof.bin
 
 %changelog
+* Mon Jan 14 2019 Miroslav Rezanina <mrezanin@redhat.com> - 20171214-3.gitfa98132.el7
+- slof-usb-storage-Invert-the-logic-of-the-IF-statements.patch [bz#1661201]
+- slof-usb-storage-Implement-block-write-support.patch [bz#1661201]
+- slof-board-qemu-slof-vio-vscsi-Scan-up-to-64-SCSI-IDs.patch [bz#1661202]
+- Resolves: bz#1661201
+  ([USB]  guest failed to boot from emulated usb-storage)
+- Resolves: bz#1661202
+  (Failed to boot the guest from cdrom drive)
+
 * Fri Jun 01 2018 Miroslav Rezanina <mrezanin@redhat.com> - 20171214-2.gitfa98132.el7
 - slof-Fix-output-word.patch [bz#1495467]
 - slof-resolve-ihandle-and-xt-handle-in-the-input-command-l.patch [bz#1495467]
