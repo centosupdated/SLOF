@@ -11,7 +11,7 @@
 
 Name:           SLOF
 Version:        0.1.git%{gittagdate}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Slimline Open Firmware
 
 License:        BSD
@@ -75,6 +75,9 @@ cp -a boot_rom.bin %{buildroot}%{_datadir}/qemu/slof.bin
 
 
 %changelog
+* Tue Jan 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 0.1.git20191022-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
+
 * Tue Nov 12 2019 Cole Robinson <aintdiscole@gmail.com> - 0.1.git20191022-1
 - Update to SLOF 20191022 for qemu-4.2
 
