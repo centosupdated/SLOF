@@ -35,6 +35,7 @@ ExclusiveArch:  ppc64le
 %endif
 
 BuildRequires:  gcc
+BuildRequires:  perl
 BuildRequires:  perl(Data::Dumper)
 
 
