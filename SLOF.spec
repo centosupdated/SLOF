@@ -69,7 +69,7 @@ export CROSS=""
 unset RELEASE
 %endif
 
-make qemu %{?_smp_mflags} V=2
+%make_build qemu V=2
 
 %install
 mkdir -p %{buildroot}%{_datadir}/%{targetdir}
