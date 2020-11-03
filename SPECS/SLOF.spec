@@ -1,38 +1,22 @@
-%define GITDATE        20171214
-%define GITCOMMIT      fa98132
+%define GITDATE        20191022
+%define GITCOMMIT      899d9883
 
 %global debug_package %{nil}
 
 Name:       SLOF
 Version:    %{GITDATE}
-Release:    6.git%{GITCOMMIT}%{?dist}
+Release:    3.git%{GITCOMMIT}%{?dist}
 Summary:    Slimline Open Firmware
 Group:      Applications/Emulators
 License:    BSD
 URL:        http://www.openfirmware.info/SLOF
 
-Source0: https://github.com/aik/SLOF/archive/qemu-slof-20171214.tar.gz
+Source0: https://github.com/aik/SLOF/archive/qemu-slof-20191022.tar.gz
 
-Patch1: slof-Fix-output-word.patch
-Patch2: slof-resolve-ihandle-and-xt-handle-in-the-input-command-l.patch
-# For bz#1613619 - [RHEL8.0]Console contains error message (ERROR: Unhandled relocation (A) type 26) after continuing a guest
-Patch3: slof-libelf-Add-REL32-to-the-list-of-ignored-relocations.patch
-# For bz#1613619 - [RHEL8.0]Console contains error message (ERROR: Unhandled relocation (A) type 26) after continuing a guest
-Patch4: slof-Fix-bad-assembler-statements-for-compiling-with-gcc-.patch
-# For bz#1613619 - [RHEL8.0]Console contains error message (ERROR: Unhandled relocation (A) type 26) after continuing a guest
-Patch5: slof-make.rules-Compile-SLOF-with-fno-asynchronous-unwind.patch
-# For bz#1613619 - [RHEL8.0]Console contains error message (ERROR: Unhandled relocation (A) type 26) after continuing a guest
-Patch6: slof-romfs-tools-Remove-superfluous-union-around-the-rom-.patch
-# For bz#1613619 - [RHEL8.0]Console contains error message (ERROR: Unhandled relocation (A) type 26) after continuing a guest
-Patch7: slof-romfs-tools-Silence-GCC-8.1-compiler-warning-with-FL.patch
-# For bz#1613619 - [RHEL8.0]Console contains error message (ERROR: Unhandled relocation (A) type 26) after continuing a guest
-Patch8: slof-romfs-tools-Silence-more-compiler-warnings-with-GCC-.patch
-# For bz#1655649 - RHEL8.0 - ISST-LTE:KVM:Failed to boot the guest from cdrom drive
-Patch9: slof-board-qemu-slof-vio-vscsi-Scan-up-to-64-SCSI-IDs.patch
-# For bz#1654196 - [RHEL8.0][USB]  guest failed to boot from emulated usb-storage
-Patch10: slof-usb-storage-Invert-the-logic-of-the-IF-statements.patch
-# For bz#1654196 - [RHEL8.0][USB]  guest failed to boot from emulated usb-storage
-Patch11: slof-usb-storage-Implement-block-write-support.patch
+# For bz#1778704 - Guest failed to boot up with device under pci-bridge
+Patch2: slof-ibm-client-architecture-support-Fix-stack-handling.patch
+# For bz#1778704 - Guest failed to boot up with device under pci-bridge
+Patch3: slof-fdt-Fix-updating-the-tree-at-H_CAS.patch
 
 BuildArch: noarch
 ExclusiveArch: %{power64}
@@ -54,17 +38,8 @@ separately.  It is a dependency of qemu-system-ppc64.
 
 %prep
 %setup -q -n SLOF-qemu-slof-%{GITDATE}
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
-%patch8 -p1
-%patch9 -p1
-%patch10 -p1
-%patch11 -p1
+%autopatch -p1
+
 
 %build
 export CROSS=""
@@ -87,6 +62,10 @@ install -c -m 0644 boot_rom.bin $RPM_BUILD_ROOT%{_datadir}/qemu-kvm/slof.bin
 %{_datadir}/qemu-kvm/slof.bin
 
 %changelog
+* Mon Apr 27 2020 Danilo C. L. de Paula <ddepaula@redhat.com> - 20191022
+- Resolves: bz#1810193
+  (Upgrade components in virt:rhel module:stream for RHEL-8.3 release)
+
 * Fri Jun 28 2019 Danilo de Paula <ddepaula@redhat.com> - 20171214-6.gitfa98132
 - Rebuild all virt packages to fix RHEL's upgrade path
 - Resolves: rhbz#1695587
