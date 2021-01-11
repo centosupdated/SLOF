@@ -35,6 +35,7 @@ BuildRequires:  gcc-powerpc64-linux-gnu
 ExclusiveArch:  ppc64le
 %endif
 
+BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  perl-interpreter
 BuildRequires:  perl(Getopt::Std)
