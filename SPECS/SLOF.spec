@@ -1,22 +1,17 @@
-%define GITDATE        20191022
-%define GITCOMMIT      899d9883
+%define GITDATE        20210217
 
 %global debug_package %{nil}
 
 Name:       SLOF
 Version:    %{GITDATE}
-Release:    3.git%{GITCOMMIT}%{?dist}
+Release:    1%{?dist}
 Summary:    Slimline Open Firmware
 Group:      Applications/Emulators
 License:    BSD
 URL:        http://www.openfirmware.info/SLOF
 
-Source0: https://github.com/aik/SLOF/archive/qemu-slof-20191022.tar.gz
+Source0: https://github.com/aik/SLOF/archive/qemu-slof-20210217.tar.gz
 
-# For bz#1778704 - Guest failed to boot up with device under pci-bridge
-Patch2: slof-ibm-client-architecture-support-Fix-stack-handling.patch
-# For bz#1778704 - Guest failed to boot up with device under pci-bridge
-Patch3: slof-fdt-Fix-updating-the-tree-at-H_CAS.patch
 
 BuildArch: noarch
 ExclusiveArch: %{power64}
@@ -40,7 +35,6 @@ separately.  It is a dependency of qemu-system-ppc64.
 %setup -q -n SLOF-qemu-slof-%{GITDATE}
 %autopatch -p1
 
-
 %build
 export CROSS=""
 
@@ -62,6 +56,10 @@ install -c -m 0644 boot_rom.bin $RPM_BUILD_ROOT%{_datadir}/qemu-kvm/slof.bin
 %{_datadir}/qemu-kvm/slof.bin
 
 %changelog
+* Thu Sep 2 2021 Danilo C. L. de Paula <ddepaula@redhat.com> - 20210217-1.el8
+- Resolves: bz#2000225
+  (Rebase virt:rhel module:stream based on AV-8.6)
+
 * Mon Apr 27 2020 Danilo C. L. de Paula <ddepaula@redhat.com> - 20191022
 - Resolves: bz#1810193
   (Upgrade components in virt:rhel module:stream for RHEL-8.3 release)
