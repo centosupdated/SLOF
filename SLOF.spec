@@ -15,7 +15,7 @@
 
 Name:           SLOF
 Version:        %{gittagdate}
-Release:        2.git%{gittagcommit}%{?dist}
+Release:        3.git%{gittagcommit}%{?dist}
 Summary:        Slimline Open Firmware
 
 License:        BSD
@@ -84,6 +84,9 @@ install -c -m 0644 boot_rom.bin %{buildroot}%{_datadir}/%{targetdir}/slof.bin
 
 
 %changelog
+* Wed Jan 19 2022 Fedora Release Engineering <releng@fedoraproject.org> - 20210217-3.git33a7322d
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
+
 * Wed Jul 21 2021 Fedora Release Engineering <releng@fedoraproject.org> - 20210217-2.git33a7322d
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
 
