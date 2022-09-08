@@ -6,7 +6,7 @@
 # Disable debuginfo because it is of no use to us.
 %global debug_package %{nil}
 
-%if 0%{?fedora:1}
+%if 0%{?fedora:1} || 0%{?centos_hs}
 %define cross 1
 %define targetdir qemu
 %else
@@ -17,7 +17,7 @@
 
 Name:           SLOF
 Version:        %{gittagdate}
-Release:        5.git%{gittagcommit}%{?dist}
+Release:        5.1.git%{gittagcommit}%{?dist}
 Summary:        Slimline Open Firmware
 
 License:        BSD
@@ -86,6 +86,9 @@ install -c -m 0644 boot_rom.bin %{buildroot}%{_datadir}/%{targetdir}/slof.bin
 
 
 %changelog
+* Thu Sep 08 2022 Davide Cavalca <dcavalca@centosproject.org> - 20210217-5.1.git33a7322d
+- Enable cross build for Hyperscale
+
 * Wed Jul 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 20210217-5.git33a7322d
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
 
